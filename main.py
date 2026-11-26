@@ -201,16 +201,19 @@ def upload_csv(
         f"uploads/{file.filename}"
     )
 
-    latest_uploaded_file = file_path
+    os.makedirs(
+        "uploads",
+        exist_ok=True
+    )
 
     with open(
-        file_path,
-        "wb"
-    ) as buffer:
+    file_path,
+    "wb"
+) as buffer:
 
         buffer.write(
-            file.file.read()
-        )
+        file.file.read()
+    )
 
     # CSV support
 
