@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI Analyst Assistant</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #202123;
+            color: white;
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        #chat-container {
+            min-height: 550px;
+            background-color: #343541;
+            border-radius: 10px;
+            padding: 20px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .user-message {
+            background-color: #2d2d39;
+            border-left: 4px solid #4f8cff;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+        }
+
+        .ai-message {
+            background-color: #343541;
+            border-left: 4px solid #19a37f;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+        }
+
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 16px;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .button-row {
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: #19a37f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-right: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #148f70;
+        }
+
+        input[type="file"] {
+            margin-bottom: 15px;
+            color: white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>🤖 AI Analyst Assistant</h1>
+
+    <div id="chat-container"></div>
+
+    <input
+        type="file"
+        id="csvFile"
+        accept=".csv,.xlsx"
+    >
+
+    <button onclick="uploadCSV()">
+        Upload CSV
+    </button>
+
+    <br><br>
+
+    <textarea
+        id="message"
+        rows="4"
+        placeholder="Ask me about Power BI, SQL, DAX, analytics, or interview preparation..."
+    ></textarea>
+
+    <div class="button-row">
+
+        <button onclick="sendMessage()">
+            Send
+        </button>
+
+        <button onclick="clearChat()">
+            Clear Chat
+        </button>
+
+        <button onclick="analyzeDataset()">
+            📊 Analyze Dataset
+        </button>
+
+        <button onclick="downloadReport()">
+        📄 Download Report
+        </button>
+
+    </div>
+
+    <script>
+
+        async function uploadCSV() {
+
+            const fileInput =
+                document.getElementById("csvFile");
+
+            if (fileInput.files.length === 0) {
+
+                alert(
+                    "Please select a CSV file."
+                );
+
+                return;
+            }
+
+            const formData =
+                new FormData();
+
+            formData.append(
+                "file",
+                fileInput.files[0]
+            );
+
+            const response =
+                await fetch(
+                    "/upload-csv",
+                    {
+                        method: "POST",
+                        body: formData
+                    }
+                );
+
+            const data =
+                await response.json();
+
+            const chatContainer =
+                document.getElementById(
+                    "chat-container"
+                );
+
+            chatContainer.innerHTML += `
+                <div class="ai-message">
+                    <strong>Dataset Uploaded</strong>
+
+File: ${data.filename}
+
+Rows: ${data.rows}
+
+Columns:
+${data.columns.join(", ")}
+                </div>
+            `;
+        }
+
+        async function analyzeDataset() {
+
+            const chatContainer =
+                document.getElementById(
+                    "chat-container"
+                );
+
+            chatContainer.innerHTML += `
+                <div class="ai-message">
+Analyzing dataset...
+                </div>
+            `;
+
+            const response =
+                await fetch(
+                    "/analyze-dataset",
+                    {
+                        method: "POST"
+                    }
+                );
+
+            const data =
+                await response.json();
+
+            chatContainer.innerHTML += `
+                <div class="ai-message">
+                    <strong>Dataset Analysis</strong>
+
+${data.analysis}
+                </div>
+            `;
+
+            chatContainer.scrollTop =
+                chatContainer.scrollHeight;
+        }
+
+        async function sendMessage() {
+
+            const messageBox =
+                document.getElementById(
+                    "message"
+                );
+
+            const message =
+                messageBox.value.trim();
+
+            if (!message) return;
+
+            const chatContainer =
+                document.getElementById(
+                    "chat-container"
+                );
+
+            chatContainer.innerHTML += `
+                <div class="user-message">
+                    <strong>You</strong>
+
+${message}
+                </div>
+            `;
+
+            messageBox.value = "";
+
+            chatContainer.innerHTML += `
+                <div class="ai-message" id="thinking">
+                    AI is thinking...
+                </div>
+            `;
+
+            chatContainer.scrollTop =
+                chatContainer.scrollHeight;
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/chat",
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type":
+                                "application/json"
+                            },
+                            body: JSON.stringify({
+                                message: message
+                            })
+                        }
+                    );
+
+                const data =
+                    await response.json();
+
+                document
+                    .getElementById(
+                        "thinking"
+                    )
+                    .remove();
+
+                chatContainer.innerHTML += `
+                    <div class="ai-message">
+                        <strong>AI Assistant</strong>
+
+${data.response}
+                    </div>
+                `;
+
+            }
+            catch {
+
+                document
+                    .getElementById(
+                        "thinking"
+                    )
+                    .remove();
+
+                chatContainer.innerHTML += `
+                    <div class="ai-message">
+Error contacting server.
+                    </div>
+                `;
+            }
+
+            chatContainer.scrollTop =
+                chatContainer.scrollHeight;
+        }
+
+        function downloadReport() {
+
+    window.open(
+        "/download-report",
+        "_blank"
+    );
+}
+
+        function clearChat() {
+
+            document
+                .getElementById(
+                    "chat-container"
+                )
+                .innerHTML = "";
+        }
+
+        document
+            .getElementById("message")
+            .addEventListener(
+                "keydown",
+                function(event) {
+
+                    if (
+                        event.key === "Enter" &&
+                        !event.shiftKey
+                    ) {
+
+                        event.preventDefault();
+
+                        sendMessage();
+                    }
+                }
+            );
+
+    </script>
+
+</body>
+
+</html>
