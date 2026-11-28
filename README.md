@@ -103,21 +103,21 @@ The application can automatically:
 
 ---
 
-## 📸 Screenshots
+## 📸 Application Screenshots
 
-### Main Application
+### Main Application Interface
 
 ![Main Application](screenshots/home-page.png)
 
-### PDF Report
+### PDF Executive Report
 
 ![PDF Report](screenshots/pdf-report.png)
 
-### Dashboard Plan
+### Dashboard Planning Assistant
 
 ![Dashboard Plan](screenshots/dashboard-plan.png)
 
-### Dashboard Mockup
+### Dashboard Mockup Generator
 
 ![Dashboard Mockup](screenshots/dashboard-mockup.png)
 
