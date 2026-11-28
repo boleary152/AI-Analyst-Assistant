@@ -809,3 +809,20 @@ def download_report():
         filename="analysis_report.pdf",
         media_type="application/pdf"
     )
+
+# ------------------------
+# Dashboard Mockup Route
+# ------------------------
+
+@app.get("/dashboard-mockup")
+def dashboard_mockup():
+
+    image_file = (
+        create_dashboard_mockup()
+    )
+
+    return FileResponse(
+        image_file,
+        media_type="image/png",
+        filename="dashboard_mockup.png"
+    )
