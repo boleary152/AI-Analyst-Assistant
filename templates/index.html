@@ -449,12 +449,34 @@ Error contacting server.
     );
 }
 
-        function generateMockup() {
+       function generateMockup() {
 
-    window.open(
-        "/dashboard-mockup",
-        "_blank"
-    );
+    const chatContainer =
+        document.getElementById(
+            "chat-container"
+        );
+
+    chatContainer.innerHTML += `
+        <div class="ai-message">
+            <strong>
+                Dashboard Mockup
+            </strong>
+
+            <br><br>
+
+            <img
+                src="/dashboard-mockup"
+                style="
+                    max-width:100%;
+                    border-radius:10px;
+                    margin-top:10px;
+                "
+            >
+        </div>
+    `;
+
+    chatContainer.scrollTop =
+        chatContainer.scrollHeight;
 }
 
         function clearChat() {
