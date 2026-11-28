@@ -209,6 +209,10 @@
             📈 Dashboard Plan
         </button>
 
+        <button onclick="generateMockup()">
+            🖼️ Dashboard Mockup
+        </button>
+
         <button onclick="downloadReport()">
         📄 Download Report
         </button>
@@ -441,6 +445,14 @@ Error contacting server.
 
     window.open(
         "/download-report",
+        "_blank"
+    );
+}
+
+        function generateMockup() {
+
+    window.open(
+        "/dashboard-mockup",
         "_blank"
     );
 }
