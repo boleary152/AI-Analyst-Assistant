@@ -6,6 +6,10 @@ from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 from openai import OpenAI
 from dotenv import load_dotenv
+from PIL import Image, ImageDraw
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import pandas as pd
 import os
 
@@ -377,6 +381,305 @@ Sample Data:
     }
 
 # ------------------------
+# Generate Dashboard
+# ------------------------
+
+@app.post("/generate-dashboard")
+def generate_dashboard():
+
+    global uploaded_df
+
+    if uploaded_df is None:
+
+        return {
+            "dashboard":
+            "No dataset uploaded."
+        }
+
+    data_preview = (
+        uploaded_df
+        .head(20)
+        .to_string(index=False)
+    )
+
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {
+                "role": "system",
+                "content": """
+You are a Senior Power BI Consultant.
+
+Create:
+
+1. Dashboard Name
+2. KPI Recommendations
+3. Visual Recommendations
+4. Filters
+5. Suggested Layout
+6. Dashboard Wireframe
+
+IMPORTANT:
+
+Create a simple dashboard wireframe using text.
+
+Example:
+
+[ Total Revenue ] [ Avg Revenue ] [ Growth Rate ]
+
+-----------------------------------------
+
+Revenue Trend Chart
+
+-----------------------------------------
+
+Revenue by Product | Revenue Share
+
+-----------------------------------------
+
+Filters
+Date | Product
+
+IMPORTANT:
+
+- Do not use markdown.
+- Do not use # symbols.
+- Do not use * symbols.
+- Use plain text only.
+- Use numbered sections.
+- Format the response for a business audience.
+"""
+            },
+            {
+                "role": "user",
+                "content": f"""
+Columns:
+{list(uploaded_df.columns)}
+
+Dataset Preview:
+
+{data_preview}
+"""
+            }
+        ]
+    )
+
+    return {
+        "dashboard":
+        response.choices[0].message.content
+    }
+
+# ------------------------
+# Create Revenue Chart
+# ------------------------
+
+def create_revenue_chart():
+
+    global uploaded_df
+
+    if uploaded_df is None:
+        return None
+
+    numeric_columns = uploaded_df.select_dtypes(
+        include="number"
+    )
+
+    if numeric_columns.empty:
+        return None
+
+    revenue_column = numeric_columns.columns[0]
+
+    plt.figure(
+        figsize=(6, 4)
+    )
+
+    plt.plot(
+        uploaded_df[revenue_column],
+        marker="o"
+    )
+
+    plt.title(
+        "Revenue Trend"
+    )
+
+    plt.ylabel(
+        revenue_column
+    )
+
+    plt.tight_layout()
+
+    chart_file = "revenue_chart.png"
+
+    plt.savefig(
+        chart_file
+    )
+
+    plt.close()
+
+    return chart_file
+
+# ------------------------
+# Create Product Chart
+# ------------------------
+
+def create_product_chart():
+
+    global uploaded_df
+
+    if uploaded_df is None:
+        return None
+
+    if "Product" not in uploaded_df.columns:
+        return None
+
+    numeric_columns = uploaded_df.select_dtypes(
+        include="number"
+    )
+
+    if numeric_columns.empty:
+        return None
+
+    revenue_column = numeric_columns.columns[0]
+
+    product_totals = (
+        uploaded_df
+        .groupby("Product")[revenue_column]
+        .sum()
+    )
+
+    plt.figure(
+        figsize=(6, 4)
+    )
+
+    product_totals.plot(
+        kind="bar"
+    )
+
+    plt.title(
+        "Revenue by Product"
+    )
+
+    plt.ylabel(
+        revenue_column
+    )
+
+    plt.tight_layout()
+
+    chart_file = "product_chart.png"
+
+    plt.savefig(
+        chart_file
+    )
+
+    plt.close()
+
+    return chart_file
+
+# ------------------------
+# Create Dashboard Mockup
+# ------------------------
+
+def create_dashboard_mockup():
+
+    image = Image.new(
+        "RGB",
+        (1000, 700),
+        color="white"
+    )
+
+    draw = ImageDraw.Draw(image)
+
+    draw.rectangle(
+        [50, 50, 950, 120],
+        outline="black",
+        width=3
+    )
+
+    draw.text(
+        (350, 70),
+        "Executive Dashboard",
+        fill="black"
+    )
+
+    draw.rectangle(
+        [50, 150, 300, 250],
+        outline="blue",
+        width=3
+    )
+
+    draw.text(
+        (90, 190),
+        "Total Revenue KPI",
+        fill="black"
+    )
+
+    draw.rectangle(
+        [375, 150, 625, 250],
+        outline="blue",
+        width=3
+    )
+
+    draw.text(
+        (420, 190),
+        "Average Revenue",
+        fill="black"
+    )
+
+    draw.rectangle(
+        [700, 150, 950, 250],
+        outline="blue",
+        width=3
+    )
+
+    draw.text(
+        (760, 190),
+        "Growth Rate",
+        fill="black"
+    )
+
+    draw.rectangle(
+        [50, 300, 950, 450],
+        outline="green",
+        width=3
+    )
+
+    draw.text(
+        (400, 360),
+        "Revenue Trend",
+        fill="black"
+    )
+
+    draw.rectangle(
+        [50, 500, 475, 650],
+        outline="purple",
+        width=3
+    )
+
+    draw.text(
+        (170, 570),
+        "Revenue by Product",
+        fill="black"
+    )
+
+    draw.rectangle(
+        [525, 500, 950, 650],
+        outline="orange",
+        width=3
+    )
+
+    draw.text(
+        (690, 570),
+        "Revenue Share",
+        fill="black"
+    )
+
+    image.save(
+        "dashboard_mockup.png"
+    )
+
+    return "dashboard_mockup.png"
+
+# ------------------------
 # Download Report
 # ------------------------
 
@@ -405,7 +708,37 @@ def download_report():
 
     y -= 40
 
-    c.setFont("Helvetica", 10)
+    chart_file = create_revenue_chart()
+    product_chart = create_product_chart()
+
+    if chart_file:
+
+        c.drawImage(
+            chart_file,
+            50,
+            y - 200,
+            width=400,
+            height=200
+        )
+
+        y -= 250
+
+    if product_chart:
+
+        c.drawImage(
+            product_chart,
+            50,
+            y - 200,
+            width=400,
+            height=200
+        )
+
+        y -= 230
+
+    c.setFont(
+        "Helvetica",
+        10
+    )
 
     max_width = 90
 
