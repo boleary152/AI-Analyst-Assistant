@@ -389,6 +389,15 @@ def generate_dax(request: dict):
 
     dax_request = request.get("request", "")
 
+    global uploaded_df
+
+    columns = []
+
+    if uploaded_df is not None:
+        columns = uploaded_df.columns.tolist()
+
+    print(columns)    
+
     response = client.chat.completions.create(
         model="gpt-4o-mini",
         messages=[
@@ -419,7 +428,35 @@ No markdown.
             },
             {
                 "role": "user",
-                "content": dax_request
+                "content": f"""
+Business Request:
+
+{dax_request}
+
+Available Columns:
+
+{columns}
+
+IMPORTANT:
+
+You MUST ONLY use column names from the Available Columns list.
+
+Available Columns:
+{columns}
+
+DO NOT invent column names.
+
+DO NOT use generic names such as:
+- Table
+- Sales
+- Customer
+- Revenue
+- Cost
+
+unless they exist in the Available Columns list.
+
+If the requested measure cannot be created using the Available Columns, explain why.
+"""
             }
         ]
     )
