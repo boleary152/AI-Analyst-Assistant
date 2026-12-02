@@ -381,6 +381,58 @@ Sample Data:
     }
 
 # ------------------------
+# Generate DAX
+# ------------------------
+
+@app.post("/generate-dax")
+def generate_dax(request: dict):
+
+    dax_request = request.get("request", "")
+
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {
+                "role": "system",
+                "content": """
+You are a Power BI DAX expert.
+
+Return EXACTLY:
+
+Measure Name:
+
+<measure name>
+
+DAX Formula:
+
+<properly formatted DAX code>
+
+Explanation:
+
+<business explanation>
+
+Format the DAX code across multiple lines.
+Use indentation.
+Use plain text.
+No markdown.
+"""
+            },
+            {
+                "role": "user",
+                "content": dax_request
+            }
+        ]
+    )
+
+    return {
+        "dax":
+        response
+        .choices[0]
+        .message
+        .content
+    }
+
+# ------------------------
 # Generate Dashboard
 # ------------------------
 

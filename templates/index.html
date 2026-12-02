@@ -213,6 +213,10 @@
             🖼️ Dashboard Mockup
         </button>
 
+        <button onclick="generateDAX()">
+            📐 Generate DAX
+        </button>
+
         <button onclick="downloadReport()">
         📄 Download Report
         </button>
@@ -447,6 +451,54 @@ Error contacting server.
         "/download-report",
         "_blank"
     );
+}
+
+       async function generateDAX() {
+
+    const request = prompt(
+        "What DAX measure would you like to generate?"
+    );
+
+    if (!request) {
+        return;
+    }
+
+    const response = await fetch(
+        "/generate-dax",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+            body: JSON.stringify({
+                request: request
+            })
+        }
+    );
+
+    const data =
+        await response.json();
+
+    const chatContainer =
+        document.getElementById(
+            "chat-container"
+        );
+
+    chatContainer.innerHTML += `
+        <div class="ai-message">
+            <strong>
+                DAX Generator
+            </strong>
+
+            <br><br>
+
+            ${data.dax}
+        </div>
+    `;
+
+    chatContainer.scrollTop =
+        chatContainer.scrollHeight;
 }
 
        function generateMockup() {
