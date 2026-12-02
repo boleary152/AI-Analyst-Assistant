@@ -433,6 +433,58 @@ No markdown.
     }
 
 # ------------------------
+# Generate SQL
+# ------------------------
+
+@app.post("/generate-sql")
+def generate_sql(request: dict):
+
+    sql_request = request.get("request", "")
+
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {
+                "role": "system",
+                "content": """
+You are an expert SQL developer.
+
+Return EXACTLY:
+
+Query Name:
+
+<query name>
+
+SQL Query:
+
+<formatted SQL>
+
+Explanation:
+
+<business explanation>
+
+Use plain text.
+Format SQL across multiple lines.
+Use indentation.
+No markdown.
+"""
+            },
+            {
+                "role": "user",
+                "content": sql_request
+            }
+        ]
+    )
+
+    return {
+        "sql":
+        response
+        .choices[0]
+        .message
+        .content
+    }
+
+# ------------------------
 # Generate Dashboard
 # ------------------------
 

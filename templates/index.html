@@ -217,8 +217,12 @@
             📐 Generate DAX
         </button>
 
+        <button onclick="generateSQL()">
+            🗄️ Generate SQL
+        </button>
+
         <button onclick="downloadReport()">
-        📄 Download Report
+            📄 Download Report
         </button>
 
     </div>
@@ -494,6 +498,54 @@ Error contacting server.
             <br><br>
 
             ${data.dax}
+        </div>
+    `;
+
+    chatContainer.scrollTop =
+        chatContainer.scrollHeight;
+}
+
+        async function generateSQL() {
+
+    const request = prompt(
+        "What SQL query would you like to generate?"
+    );
+
+    if (!request) {
+        return;
+    }
+
+    const response = await fetch(
+        "/generate-sql",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+            body: JSON.stringify({
+                request: request
+            })
+        }
+    );
+
+    const data =
+        await response.json();
+
+    const chatContainer =
+        document.getElementById(
+            "chat-container"
+        );
+
+    chatContainer.innerHTML += `
+        <div class="ai-message">
+            <strong>
+                SQL Generator
+            </strong>
+
+            <br><br>
+
+            ${data.sql}
         </div>
     `;
 

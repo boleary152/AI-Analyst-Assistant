@@ -66,6 +66,12 @@ The application returns:
 - DAX Formula
 - Business Explanation
 
+### Analytics Development
+
+- Power BI DAX Generation
+- SQL Query Generation
+- Business Logic Explanations
+
 ---
 
 ## 🛠 Technology Stack
@@ -104,6 +110,7 @@ Upload Dataset
 → Generate Dashboard Plan
 → Generate Dashboard Mockup
 → Generate DAX Measures
+→ Generate SQL Queries
 → Export PDF Report
 
 ---
@@ -144,6 +151,10 @@ The application can automatically:
 ### DAX Generator
 
 ![DAX Generator](screenshots/dax-generator-example.png)
+
+### SQL Generator
+
+![SQL Generator](screenshots/sql-generator-example.png)
 
 ---
 
