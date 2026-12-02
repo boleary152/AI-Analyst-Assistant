@@ -49,6 +49,23 @@ https://ai-analyst-assistant-4ub1.onrender.com
 - GitHub Repository
 - Render Cloud Deployment
 
+## DAX Generator
+
+Generate Power BI DAX measures using natural language prompts.
+
+### Examples
+
+- Profit Margin
+- Year Over Year Revenue Growth
+- Rolling 12 Month Revenue
+- Customer Count
+
+The application returns:
+
+- Measure Name
+- DAX Formula
+- Business Explanation
+
 ---
 
 ## 🛠 Technology Stack
@@ -86,6 +103,7 @@ Upload Dataset
 → Analyze Dataset
 → Generate Dashboard Plan
 → Generate Dashboard Mockup
+→ Generate DAX Measures
 → Export PDF Report
 
 ---
@@ -100,6 +118,8 @@ The application can automatically:
 - Generate dashboard layouts
 - Produce executive reports
 - Create dashboard wireframes
+- Generate Power BI DAX measures
+- Explain DAX formulas and business logic
 
 ---
 
@@ -120,6 +140,10 @@ The application can automatically:
 ### Dashboard Mockup Generator
 
 ![Dashboard Mockup](screenshots/dashboard-mockup.png)
+
+### DAX Generator
+
+![DAX Generator](screenshots/dax-generator-example.png)
 
 ---
 
