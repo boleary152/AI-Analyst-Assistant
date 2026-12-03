@@ -233,6 +233,10 @@
             📋 Generate BI Package
         </button>
 
+        <button onclick="analyzeResume()">
+            📄 Resume Analyzer
+        </button>
+
     </div>
 
     <script>
@@ -715,6 +719,53 @@ Error contacting server.
                 }
             );
 
+            async function analyzeResume() {
+
+    const request = prompt(
+        "What role are you targeting?"
+    );
+
+    if (!request) {
+        return;
+    }
+
+    const response = await fetch(
+        "/analyze-resume",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+            body: JSON.stringify({
+                role: request
+            })
+        }
+    );
+
+    const data =
+        await response.json();
+
+    const chatContainer =
+        document.getElementById(
+            "chat-container"
+        );
+
+    chatContainer.innerHTML += `
+        <div class="ai-message">
+            <strong>
+                Resume Analyzer
+            </strong>
+
+            <br><br>
+
+            ${data.analysis}
+        </div>
+    `;
+
+    chatContainer.scrollTop =
+        chatContainer.scrollHeight;
+}
     </script>
 
 </body>

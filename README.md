@@ -93,6 +93,14 @@ The BI Package includes:
 
 Uses uploaded dataset schema information to generate context-aware outputs instead of generic examples.
 
+### Resume Analyzer
+
+- ATS Assessment
+- Keyword Gap Analysis
+- Resume Strengths and Weaknesses
+- Suggested Skills
+- Resume Improvement Recommendations
+
 ## 🛠 Technology Stack
 
 ### Backend
@@ -183,6 +191,10 @@ The application can automatically:
 ### BI Package Generator
 
 ![Dataset-BI Package Generator](screenshots/bi-package-generator.png)
+
+### Resume Analyzer
+
+![Dataset-Resume Analyzer](screenshots/resume-analyzer.png)
 
 ---
 

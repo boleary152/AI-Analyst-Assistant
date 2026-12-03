@@ -690,6 +690,58 @@ Use only available columns.
     }
 
 # ------------------------
+# Analyze Resume
+# ------------------------
+
+@app.post("/analyze-resume")
+def analyze_resume(request: dict):
+
+    role = request.get("role", "")
+
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {
+                "role": "system",
+                "content": """
+You are an expert recruiter, hiring manager, and ATS consultant.
+
+Create:
+
+1. ATS Assessment
+2. Resume Strengths
+3. Resume Weaknesses
+4. Missing Keywords
+5. Recommended Skills
+6. Suggested Improvements
+
+Use plain text.
+
+No markdown.
+"""
+            },
+            {
+                "role": "user",
+                "content": f"""
+Target Role:
+
+{role}
+
+The user wants feedback for this role.
+"""
+            }
+        ]
+    )
+
+    return {
+        "analysis":
+        response
+        .choices[0]
+        .message
+        .content
+    }
+
+# ------------------------
 # Generate Dashboard
 # ------------------------
 
