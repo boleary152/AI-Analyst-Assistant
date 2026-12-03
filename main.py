@@ -1,4 +1,6 @@
 from fastapi import FastAPI, Request, UploadFile, File
+from docx import Document
+from pypdf import PdfReader
 from fastapi.responses import HTMLResponse
 from fastapi.responses import FileResponse
 from reportlab.pdfgen import canvas
@@ -38,6 +40,8 @@ uploaded_df = None
 latest_uploaded_file = None
 
 latest_analysis = ""
+
+uploaded_resume_text = ""
 
 @app.on_event("startup")
 def reload_last_dataset():
