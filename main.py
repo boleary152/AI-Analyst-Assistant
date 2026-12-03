@@ -395,6 +395,7 @@ def generate_dax(request: dict):
 
     if uploaded_df is not None:
         columns = uploaded_df.columns.tolist()
+        table_name = "uploaded_dataset"
 
     print(columns)    
 
@@ -433,27 +434,23 @@ Business Request:
 
 {dax_request}
 
+Table Name:
+
+{table_name}
+
 Available Columns:
 
 {columns}
 
 IMPORTANT:
 
-You MUST ONLY use column names from the Available Columns list.
+Use the table name exactly as provided.
 
-Available Columns:
-{columns}
+Use ONLY column names from the Available Columns list.
 
-DO NOT invent column names.
+DO NOT invent columns.
 
-DO NOT use generic names such as:
-- Table
-- Sales
-- Customer
-- Revenue
-- Cost
-
-unless they exist in the Available Columns list.
+DO NOT invent table names.
 
 If the requested measure cannot be created using the Available Columns, explain why.
 """
@@ -477,6 +474,15 @@ If the requested measure cannot be created using the Available Columns, explain 
 def generate_sql(request: dict):
 
     sql_request = request.get("request", "")
+
+    global uploaded_df
+
+    columns = []
+
+    if uploaded_df is not None:
+        columns = uploaded_df.columns.tolist()
+
+    table_name = "uploaded_dataset"
 
     response = client.chat.completions.create(
         model="gpt-4o-mini",
@@ -504,12 +510,40 @@ Use plain text.
 Format SQL across multiple lines.
 Use indentation.
 No markdown.
+
+Always use the provided table name.
+Always use the provided columns.
+Never invent schema elements.
 """
             },
             {
-                "role": "user",
-                "content": sql_request
-            }
+    "role": "user",
+    "content": f"""
+Business Request:
+
+{sql_request}
+
+Table Name:
+
+{table_name}
+
+Available Columns:
+
+{columns}
+
+IMPORTANT:
+
+Use the table name exactly as provided.
+
+Use ONLY column names from the Available Columns list.
+
+DO NOT invent columns.
+
+DO NOT invent table names.
+
+If the query cannot be created using the available columns, explain why.
+"""
+}
         ]
     )
 
