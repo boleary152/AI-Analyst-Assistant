@@ -229,6 +229,10 @@
             📊 Power BI Build Guide
         </button>
 
+        <button onclick="generateBIPackage()">
+            📋 Generate BI Package
+        </button>
+
     </div>
 
     <script>
@@ -604,6 +608,55 @@ Error contacting server.
     chatContainer.scrollTop =
         chatContainer.scrollHeight;
 }
+
+        async function generateBIPackage() {
+
+    const request = prompt(
+        "What business problem are you trying to solve?"
+    );
+
+    if (!request) {
+        return;
+    }
+
+    const response = await fetch(
+        "/generate-bi-package",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+            body: JSON.stringify({
+                request: request
+            })
+        }
+    );
+
+    const data =
+        await response.json();
+
+    const chatContainer =
+        document.getElementById(
+            "chat-container"
+        );
+
+    chatContainer.innerHTML += `
+        <div class="ai-message">
+            <strong>
+                BI Package
+            </strong>
+
+            <br><br>
+
+            ${data.bi_package}
+        </div>
+    `;
+
+    chatContainer.scrollTop =
+        chatContainer.scrollHeight;
+}
+
 
        function generateMockup() {
 

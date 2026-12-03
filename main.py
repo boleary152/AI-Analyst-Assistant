@@ -556,6 +556,76 @@ If the query cannot be created using the available columns, explain why.
     }
 
 # ------------------------
+# Generate BI Package
+# ------------------------
+
+@app.post("/generate-bi-package")
+def generate_bi_package(request: dict):
+
+    global uploaded_df
+
+    package_request = request.get("request", "")
+
+    columns = []
+
+    if uploaded_df is not None:
+        columns = uploaded_df.columns.tolist()
+
+    table_name = "uploaded_dataset"
+
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {
+                "role": "system",
+                "content": """
+You are a Senior Business Intelligence Consultant.
+
+Return the BI Package using clearly separated sections.
+
+Insert a blank line between each section.
+
+Make the output easy to copy into Power BI project documentation.
+"""
+            },
+            {
+                "role": "user",
+                "content": f"""
+Business Problem:
+
+{package_request}
+
+Table Name:
+
+{table_name}
+
+Available Columns:
+
+{columns}
+
+IMPORTANT:
+
+Use the table name exactly as provided.
+
+Use ONLY column names from the Available Columns list.
+
+DO NOT invent columns.
+
+DO NOT invent table names.
+"""
+            }
+        ]
+    )
+
+    return {
+        "bi_package":
+        response
+        .choices[0]
+        .message
+        .content
+    }
+
+# ------------------------
 # Generate Power BI Build Guide
 # ------------------------
 

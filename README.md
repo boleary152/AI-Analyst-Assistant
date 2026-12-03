@@ -1,4 +1,4 @@
-# 🤖 AI Analyst Assistant
+# 🤖 AI-Powered Business Intelligence Platform
 
 An AI-powered Business Intelligence platform built with Python, FastAPI, OpenAI, Pandas, Matplotlib, and ReportLab.
 
@@ -35,6 +35,8 @@ https://ai-analyst-assistant-4ub1.onrender.com
 - Dashboard Planning
 - Dashboard Wireframe Generation
 - Dashboard Mockup Generation
+- Power BI Build Guide Generation
+- BI Package Generation
 
 ### Reporting
 
@@ -73,6 +75,23 @@ The application returns:
 - Business Logic Explanations
 
 ---
+
+## 📋 BI Package Generator
+
+Generate a complete Business Intelligence implementation package from an uploaded dataset.
+
+The BI Package includes:
+
+- Executive Summary
+- Suggested KPIs
+- Dataset-Aware DAX Measures
+- Dataset-Aware SQL Queries
+- Recommended Visuals
+- Recommended Slicers
+- Dashboard Layout
+- Business Recommendations
+
+Uses uploaded dataset schema information to generate context-aware outputs instead of generic examples.
 
 ## 🛠 Technology Stack
 
@@ -159,7 +178,11 @@ The application can automatically:
 
 ### Power BI Build Guide
 
-![Dataset-Power BI Build](screenshots/powerbi-build.png)
+![Dataset-Power BI Build](screenshots/power-bi-build.png)
+
+### BI Package Generator
+
+![Dataset-BI Package Generator](screenshots/bi-package-generator.png)
 
 ---
 
