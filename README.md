@@ -49,7 +49,7 @@ https://ai-analyst-assistant-4ub1.onrender.com
 - GitHub Repository
 - Render Cloud Deployment
 
-## DAX Generator
+## Dataset-Aware DAX Generator
 
 Generate Power BI DAX measures using natural language prompts.
 
@@ -148,13 +148,13 @@ The application can automatically:
 
 ![Dashboard Mockup](screenshots/dashboard-mockup.png)
 
-### DAX Generator
+### Dataset-Aware DAX Generator
 
-![DAX Generator](screenshots/dax-generator-example.png)
+![Dataset-Aware DAX Generator](screenshots/dax-generator-example.png)
 
-### SQL Generator
+### Dataset-Aware SQL Generator
 
-![SQL Generator](screenshots/sql-generator-example.png)
+![Dataset-Aware SQL Generator](screenshots/sql-generator-example.png)
 
 ---
 
