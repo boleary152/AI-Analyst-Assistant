@@ -107,6 +107,7 @@ The application returns:
 
 Upload Dataset
 → Analyze Dataset
+→ Generate Power BI Build Guide
 → Generate Dashboard Plan
 → Generate Dashboard Mockup
 → Generate DAX Measures
@@ -155,6 +156,10 @@ The application can automatically:
 ### Dataset-Aware SQL Generator
 
 ![Dataset-Aware SQL Generator](screenshots/sql-generator-example.png)
+
+### Power BI Build Guide
+
+![Dataset-Power BI Build](screenshots/powerbi-build.png)
 
 ---
 

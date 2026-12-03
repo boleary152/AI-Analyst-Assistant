@@ -556,6 +556,70 @@ If the query cannot be created using the available columns, explain why.
     }
 
 # ------------------------
+# Generate Power BI Build Guide
+# ------------------------
+
+@app.post("/generate-build-guide")
+def generate_build_guide(request: dict):
+
+    global uploaded_df
+
+    build_request = request.get("request", "")
+
+    columns = []
+
+    if uploaded_df is not None:
+        columns = uploaded_df.columns.tolist()
+
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {
+                "role": "system",
+                "content": """
+You are a Senior Power BI Consultant.
+
+Create:
+
+1. Suggested KPIs
+2. Suggested DAX Measures
+3. Recommended Visuals
+4. Recommended Slicers
+5. Dashboard Layout
+
+Format the response for a Power BI developer.
+
+Use plain text.
+No markdown.
+No hashtags.
+"""
+            },
+            {
+                "role": "user",
+                "content": f"""
+Dashboard Request:
+
+{build_request}
+
+Available Columns:
+
+{columns}
+
+Use only available columns.
+"""
+            }
+        ]
+    )
+
+    return {
+        "build_guide":
+        response
+        .choices[0]
+        .message
+        .content
+    }
+
+# ------------------------
 # Generate Dashboard
 # ------------------------
 

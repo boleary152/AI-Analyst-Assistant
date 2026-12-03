@@ -225,6 +225,10 @@
             📄 Download Report
         </button>
 
+        <button onclick="generateBuildGuide()">
+            📊 Power BI Build Guide
+        </button>
+
     </div>
 
     <script>
@@ -546,6 +550,54 @@ Error contacting server.
             <br><br>
 
             ${data.sql}
+        </div>
+    `;
+
+    chatContainer.scrollTop =
+        chatContainer.scrollHeight;
+}
+
+        async function generateBuildGuide() {
+
+    const request = prompt(
+        "What Power BI dashboard would you like to build?"
+    );
+
+    if (!request) {
+        return;
+    }
+
+    const response = await fetch(
+        "/generate-build-guide",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+            body: JSON.stringify({
+                request: request
+            })
+        }
+    );
+
+    const data =
+        await response.json();
+
+    const chatContainer =
+        document.getElementById(
+            "chat-container"
+        );
+
+    chatContainer.innerHTML += `
+        <div class="ai-message">
+            <strong>
+                Power BI Build Guide
+            </strong>
+
+            <br><br>
+
+            ${data.build_guide}
         </div>
     `;
 
