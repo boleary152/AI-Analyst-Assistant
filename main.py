@@ -259,6 +259,73 @@ def upload_csv(
         )
     }
 
+# ------------------------
+# Upload Resume
+# ------------------------
+
+@app.post("/upload-resume")
+def upload_resume(
+    file: UploadFile = File(...)
+):
+
+    global uploaded_resume_text
+
+    file_path = (
+        f"uploads/{file.filename}"
+    )
+
+    os.makedirs(
+        "uploads",
+        exist_ok=True
+    )
+
+    with open(
+        file_path,
+        "wb"
+    ) as buffer:
+
+        buffer.write(
+            file.file.read()
+        )
+
+    if file.filename.lower().endswith(".docx"):
+
+        doc = Document(
+            file_path
+        )
+
+        uploaded_resume_text = "\n".join(
+            paragraph.text
+            for paragraph
+            in doc.paragraphs
+        )
+
+    elif file.filename.lower().endswith(".pdf"):
+
+        reader = PdfReader(
+            file_path
+        )
+
+        uploaded_resume_text = ""
+
+        for page in reader.pages:
+
+            uploaded_resume_text += (
+                page.extract_text()
+                + "\n"
+            )
+
+    else:
+
+        return {
+            "error":
+            "Only DOCX and PDF files are supported."
+        }
+
+    return {
+        "message":
+        "Resume uploaded successfully."
+    }
 
 # ------------------------
 # Analyze Dataset
@@ -702,6 +769,14 @@ def analyze_resume(request: dict):
 
     role = request.get("role", "")
 
+    global uploaded_resume_text
+
+    if uploaded_resume_text == "":
+        return {
+            "analysis":
+            "No resume has been uploaded."
+        }
+
     response = client.chat.completions.create(
         model="gpt-4o-mini",
         messages=[
@@ -725,15 +800,19 @@ No markdown.
 """
             },
             {
-                "role": "user",
-                "content": f"""
+    "role": "user",
+    "content": f"""
 Target Role:
 
 {role}
 
-The user wants feedback for this role.
+Resume Content:
+
+{uploaded_resume_text}
+
+Analyze this resume against the target role.
 """
-            }
+}
         ]
     )
 
