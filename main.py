@@ -324,7 +324,7 @@ def upload_resume(
 
     return {
         "message":
-        "Resume uploaded successfully."
+        f"Resume uploaded successfully: {file.filename}"
     }
 
 # ------------------------

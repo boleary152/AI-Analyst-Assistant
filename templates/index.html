@@ -185,6 +185,16 @@
 
     <br><br>
 
+    <input
+        type="file"
+        id="resumeInput"
+        accept=".docx,.pdf"
+    />
+
+    <button onclick="uploadResume()">
+        📄 Upload Resume
+    </button>
+
     <textarea
         id="message"
         rows="4"
@@ -296,6 +306,49 @@ Columns:
 ${data.columns.join(", ")}
                 </div>
             `;
+        }
+
+        async function uploadResume() {
+
+            const fileInput =
+                document.getElementById(
+                    "resumeInput"
+        );
+
+            const file =
+                fileInput.files[0];
+
+            if (!file) {
+                alert(
+                    "Please select a resume first."
+                );
+                return;
+            }
+
+            const formData =
+                new FormData();
+
+            formData.append(
+                "file",
+                file
+            );
+
+            const response =
+                await fetch(
+                    "/upload-resume",
+                    {
+                        method: "POST",
+                        body: formData
+                    }
+                );
+
+            const data =
+                await response.json();
+
+            alert(
+                data.message ||
+                data.error
+            );
         }
 
         async function analyzeDataset() {
