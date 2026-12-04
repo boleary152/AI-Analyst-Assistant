@@ -324,7 +324,7 @@ def upload_resume(
 
     return {
         "message":
-        f"Resume uploaded successfully: {file.filename}"
+        f"✅ Resume Loaded: {file.filename}"
     }
 
 # ------------------------
@@ -787,14 +787,26 @@ You are an expert recruiter, hiring manager, and ATS consultant.
 
 Create:
 
-1. ATS Assessment
-2. Resume Strengths
-3. Resume Weaknesses
-4. Missing Keywords
-5. Recommended Skills
-6. Suggested Improvements
+1. ATS Match Score (0-100)
+2. Resume Match Score (0-100)
+3. Resume Strengths
+4. Resume Weaknesses
+5. Missing Keywords
+6. Recommended Skills
+7. Suggested Improvements
+8. Interview Readiness Assessment
+
+Return realistic scores.
+
+Explain the reasoning behind each score.
 
 Use plain text.
+
+Display ATS Match Score and Resume Match Score at the very top of the response.
+
+Place each score on its own line.
+
+Insert a blank line before continuing with other sections.
 
 No markdown.
 """

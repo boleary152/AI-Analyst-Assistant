@@ -195,6 +195,10 @@
         📄 Upload Resume
     </button>
 
+    <div id="resumeStatus">
+        No resume uploaded.
+    </div>
+
     <textarea
         id="message"
         rows="4"
@@ -345,10 +349,14 @@ ${data.columns.join(", ")}
             const data =
                 await response.json();
 
-            alert(
-                data.message ||
-                data.error
+            const status =
+                document.getElementById(
+                    "resumeStatus"
             );
+
+status.innerHTML =
+    data.message ||
+    data.error;
         }
 
         async function analyzeDataset() {
