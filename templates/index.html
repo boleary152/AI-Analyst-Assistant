@@ -251,6 +251,10 @@
             📄 Resume Analyzer
         </button>
 
+        <button onclick="downloadResumeReview()">
+            📄 Download Resume Review
+        </button>
+
     </div>
 
     <script>
@@ -827,6 +831,13 @@ Error contacting server.
     chatContainer.scrollTop =
         chatContainer.scrollHeight;
 }
+
+function downloadResumeReview() {
+
+    window.location.href =
+        "/download-resume-review";
+}
+
     </script>
 
 </body>

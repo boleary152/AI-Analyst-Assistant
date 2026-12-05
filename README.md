@@ -1,4 +1,4 @@
-# 🤖 AI-Powered Business Intelligence Platform
+# 🤖 AI-Powered Business Intelligence & Career Development Platform
 
 An AI-powered Business Intelligence platform built with Python, FastAPI, OpenAI, Pandas, Matplotlib, and ReportLab.
 
@@ -44,6 +44,16 @@ https://ai-analyst-assistant-4ub1.onrender.com
 - Revenue Trend Charts
 - Revenue by Product Charts
 - Executive Summary Reports
+
+### Career Development
+
+- Resume Upload (.docx)
+- Resume Upload (.pdf)
+- ATS Match Scoring
+- Resume Match Scoring
+- Keyword Gap Analysis
+- Interview Readiness Assessment
+- Resume Review PDF Export
 
 ### Deployment
 
@@ -128,9 +138,14 @@ Uses uploaded dataset schema information to generate context-aware outputs inste
 - GitHub
 - Render
 
+### Document Processing
+
+- python-docx
+- pypdf
+
 ---
 
-## 📊 Workflow
+## 📊 Business Intelligence Workflow
 
 Upload Dataset
 → Analyze Dataset
@@ -140,6 +155,14 @@ Upload Dataset
 → Generate DAX Measures
 → Generate SQL Queries
 → Export PDF Report
+
+## 📊 Career Development Workflow
+
+Upload Resume
+→ ATS Analysis
+→ Resume Match Analysis
+→ Interview Readiness Assessment
+→ Export PDF Resume Review
 
 ---
 
@@ -196,7 +219,22 @@ The application can automatically:
 
 ![Dataset-Resume Analyzer](screenshots/resume-analyzer.png)
 
+### Resume Review PDF
+
+![Resume Review PDF](screenshots/resume-review-pdf.png)
+
 ---
+
+## 🏆 Key Accomplishments
+
+- Built dataset-aware DAX generation using uploaded dataset schemas
+- Built dataset-aware SQL generation using uploaded dataset schemas
+- Created automated Power BI dashboard planning workflows
+- Developed an end-to-end BI Package Generator
+- Implemented ATS resume analysis and scoring
+- Added DOCX and PDF resume parsing
+- Built PDF export functionality for BI and resume review reports
+- Deployed a full-stack AI application to Render
 
 ## 👨‍💻 Author
 

@@ -40,7 +40,7 @@ uploaded_df = None
 latest_uploaded_file = None
 
 latest_analysis = ""
-
+latest_resume_analysis = ""
 uploaded_resume_text = ""
 
 @app.on_event("startup")
@@ -770,6 +770,7 @@ def analyze_resume(request: dict):
     role = request.get("role", "")
 
     global uploaded_resume_text
+    global latest_resume_analysis
 
     if uploaded_resume_text == "":
         return {
@@ -828,12 +829,16 @@ Analyze this resume against the target role.
         ]
     )
 
-    return {
-        "analysis":
+    latest_resume_analysis = (
         response
         .choices[0]
         .message
         .content
+    )
+
+    return {
+        "analysis":
+        latest_resume_analysis
     }
 
 # ------------------------
@@ -1263,6 +1268,113 @@ def download_report():
     return FileResponse(
         pdf_file,
         filename="analysis_report.pdf",
+        media_type="application/pdf"
+    )
+
+# ------------------------
+# Download Resume Review
+# ------------------------
+
+@app.get("/download-resume-review")
+def download_resume_review():
+
+    global latest_resume_analysis
+
+    pdf_file = "resume_review.pdf"
+
+    c = canvas.Canvas(pdf_file)
+
+    c.setTitle("Resume Review")
+
+    width, height = c._pagesize
+
+    y = height - 50
+
+    c.setFont(
+        "Helvetica-Bold",
+        16
+    )
+
+    c.drawString(
+        50,
+        y,
+        "Resume Analysis Report"
+    )
+
+    y -= 40
+
+    c.setFont(
+        "Helvetica",
+        10
+    )
+
+    max_width = 90
+
+    for paragraph in latest_resume_analysis.split("\n"):
+
+        words = paragraph.split()
+
+        current_line = ""
+
+        for word in words:
+
+            test_line = (
+                current_line + " " + word
+            ).strip()
+
+            if len(test_line) <= max_width:
+
+                current_line = test_line
+
+            else:
+
+                c.drawString(
+                    50,
+                    y,
+                    current_line
+                )
+
+                y -= 15
+
+                current_line = word
+
+                if y < 50:
+
+                    c.showPage()
+
+                    y = height - 50
+
+                    c.setFont(
+                        "Helvetica",
+                        10
+                    )
+
+        if current_line:
+
+            c.drawString(
+                50,
+                y,
+                current_line
+            )
+
+            y -= 20
+
+        if y < 50:
+
+            c.showPage()
+
+            y = height - 50
+
+            c.setFont(
+                "Helvetica",
+                10
+            )
+
+    c.save()
+
+    return FileResponse(
+        pdf_file,
+        filename="resume_review.pdf",
         media_type="application/pdf"
     )
 
