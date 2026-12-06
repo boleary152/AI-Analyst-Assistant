@@ -1,8 +1,8 @@
 # 🤖 AI-Powered Business Intelligence & Career Development Platform
 
-An AI-powered Business Intelligence platform built with Python, FastAPI, OpenAI, Pandas, Matplotlib, and ReportLab.
+An AI-powered Business Intelligence and Career Development platform built with Python, FastAPI, OpenAI, Pandas, Matplotlib, ReportLab, python-docx, and pypdf.
 
-The application allows users to upload business datasets, generate AI-driven insights, create dashboard recommendations, produce executive reports, and design dashboard wireframes automatically.
+The platform allows users to analyze business datasets, generate SQL and DAX queries, create BI implementation packages, review resumes, assess ATS readiness, rewrite resume bullets, and export professional PDF reports.
 
 ---
 
@@ -54,6 +54,7 @@ https://ai-analyst-assistant-4ub1.onrender.com
 - Keyword Gap Analysis
 - Interview Readiness Assessment
 - Resume Review PDF Export
+- Resume Bullet Rewriter
 
 ### Deployment
 
@@ -110,6 +111,14 @@ Uses uploaded dataset schema information to generate context-aware outputs inste
 - Resume Strengths and Weaknesses
 - Suggested Skills
 - Resume Improvement Recommendations
+
+### Resume Bullet Rewriter
+
+Rewrite resume bullets using AI to improve:
+- Business impact
+- ATS optimization
+- Action verbs
+- Role alignment
 
 ## 🛠 Technology Stack
 
@@ -223,6 +232,10 @@ The application can automatically:
 
 ![Resume Review PDF](screenshots/resume-review-pdf.png)
 
+### Resume Bullet Rewriter
+
+![Resume Bullet Rewriter](screenshots/resume-bullet-rewriter.png)
+
 ---
 
 ## 🏆 Key Accomplishments
@@ -233,6 +246,7 @@ The application can automatically:
 - Developed an end-to-end BI Package Generator
 - Implemented ATS resume analysis and scoring
 - Added DOCX and PDF resume parsing
+- Developed an AI-powered resume bullet rewriting workflow aligned to target job roles
 - Built PDF export functionality for BI and resume review reports
 - Deployed a full-stack AI application to Render
 

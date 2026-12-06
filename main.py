@@ -88,7 +88,6 @@ def reload_last_dataset():
 class ChatRequest(BaseModel):
     message: str
 
-
 # ------------------------
 # Website
 # ------------------------
@@ -100,7 +99,6 @@ def website(request: Request):
         request=request,
         name="index.html"
     )
-
 
 # ------------------------
 # Chat Endpoint
@@ -191,7 +189,6 @@ You may answer questions about this dataset.
     return {
         "response": ai_response
     }
-
 
 # ------------------------
 # Upload CSV
@@ -696,9 +693,9 @@ DO NOT invent table names.
         .content
     }
 
-# ------------------------
+# -------------------------------
 # Generate Power BI Build Guide
-# ------------------------
+# -------------------------------
 
 @app.post("/generate-build-guide")
 def generate_build_guide(request: dict):
@@ -1377,6 +1374,74 @@ def download_resume_review():
         filename="resume_review.pdf",
         media_type="application/pdf"
     )
+
+# ------------------------
+# Resume Bullet Rewriter
+# ------------------------
+
+@app.post("/rewrite-resume-bullet")
+def rewrite_resume_bullet(request: dict):
+
+    bullet = request.get(
+        "bullet",
+        ""
+    )
+
+    role = request.get(
+        "role",
+        ""
+    )
+
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {
+                "role": "system",
+                "content": """
+You are an expert recruiter and resume writer.
+
+Rewrite resume bullets to:
+
+- Sound professional
+- Highlight business impact
+- Use strong action verbs
+- Quantify achievements when possible
+- Align to the target role
+
+Return:
+
+Original Bullet
+
+Improved Resume Bullet
+
+Why It Is Better
+
+Use plain text.
+No markdown.
+"""
+            },
+            {
+                "role": "user",
+                "content": f"""
+Target Role:
+
+{role}
+
+Resume Bullet:
+
+{bullet}
+"""
+            }
+        ]
+    )
+
+    return {
+        "rewrite":
+        response
+        .choices[0]
+        .message
+        .content
+    }
 
 # ------------------------
 # Dashboard Mockup Route

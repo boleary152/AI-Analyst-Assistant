@@ -255,6 +255,10 @@
             📄 Download Resume Review
         </button>
 
+        <button onclick="rewriteResumeBullet()">
+            ✍️ Resume Bullet Rewriter
+        </button>
+
     </div>
 
     <script>
@@ -836,6 +840,63 @@ function downloadResumeReview() {
 
     window.location.href =
         "/download-resume-review";
+}
+
+async function rewriteResumeBullet() {
+
+    const bullet = prompt(
+        "Paste the resume bullet you'd like to improve:"
+    );
+
+    if (!bullet) {
+        return;
+    }
+
+    const role = prompt(
+        "What role are you targeting?"
+    );
+
+    if (!role) {
+        return;
+    }
+
+    const response = await fetch(
+        "/rewrite-resume-bullet",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+            body: JSON.stringify({
+                bullet: bullet,
+                role: role
+            })
+        }
+    );
+
+    const data =
+        await response.json();
+
+    const chatContainer =
+        document.getElementById(
+            "chat-container"
+        );
+
+    chatContainer.innerHTML += `
+        <div class="ai-message">
+            <strong>
+                Resume Bullet Rewrite
+            </strong>
+
+            <br><br>
+
+            ${data.rewrite}
+        </div>
+    `;
+
+    chatContainer.scrollTop =
+        chatContainer.scrollHeight;
 }
 
     </script>
