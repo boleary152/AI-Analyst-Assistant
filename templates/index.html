@@ -259,6 +259,10 @@
             ✍️ Resume Bullet Rewriter
         </button>
 
+        <button onclick="matchJobDescription()">
+        🎯 Resume vs Job Description
+        </button>
+
     </div>
 
     <script>
@@ -899,7 +903,56 @@ async function rewriteResumeBullet() {
         chatContainer.scrollHeight;
 }
 
-    </script>
+async function matchJobDescription() {
+
+    const jobDescription = prompt(
+        "Paste the job description:"
+    );
+
+    if (!jobDescription) {
+        return;
+    }
+
+    const response = await fetch(
+        "/match-job-description",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+            body: JSON.stringify({
+                job_description:
+                jobDescription
+            })
+        }
+    );
+
+    const data =
+        await response.json();
+
+    const chatContainer =
+        document.getElementById(
+            "chat-container"
+        );
+
+    chatContainer.innerHTML += `
+        <div class="ai-message">
+            <strong>
+                Resume vs Job Description Match
+            </strong>
+
+            <br><br>
+
+            ${data.analysis}
+        </div>
+    `;
+
+    chatContainer.scrollTop =
+        chatContainer.scrollHeight;
+}
+
+    </script>    
 
 </body>
 
