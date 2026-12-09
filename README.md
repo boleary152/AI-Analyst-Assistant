@@ -55,6 +55,8 @@ https://ai-analyst-assistant-4ub1.onrender.com
 - Interview Readiness Assessment
 - Resume Review PDF Export
 - Resume Bullet Rewriter
+- Resume vs Job Description Matching
+- Job Match Report PDF Export
 
 ### Deployment
 
@@ -120,6 +122,18 @@ Rewrite resume bullets using AI to improve:
 - Action verbs
 - Role alignment
 
+### Resume vs Job Description Matcher
+
+Compare uploaded resumes against job descriptions.
+
+Features:
+
+- Overall Match Score
+- Skill Matching
+- Keyword Gap Analysis
+- Resume Recommendations
+- Bullet Rewrite Suggestions
+
 ## 🛠 Technology Stack
 
 ### Backend
@@ -172,6 +186,7 @@ Upload Resume
 → Resume Match Analysis
 → Interview Readiness Assessment
 → Export PDF Resume Review
+→ Resume vs Job Description Matching
 
 ---
 
@@ -236,6 +251,14 @@ The application can automatically:
 
 ![Resume Bullet Rewriter](screenshots/resume-bullet-rewriter.png)
 
+### Resume vs. Job Description Match
+
+![Resume vs. Job Description Match](screenshots/resume-job-match.png)
+
+### Job Match Report PDF
+
+![Job Match Report PDF](screenshots/job-match-report-pdf.png)
+
 ---
 
 ## 🏆 Key Accomplishments
@@ -249,6 +272,9 @@ The application can automatically:
 - Developed an AI-powered resume bullet rewriting workflow aligned to target job roles
 - Built PDF export functionality for BI and resume review reports
 - Deployed a full-stack AI application to Render
+- Developed AI-powered resume-to-job-description matching workflows
+- Implemented PDF export functionality for job matching reports
+- Created targeted resume improvement and bullet recommendation workflows
 
 ## 👨‍💻 Author
 

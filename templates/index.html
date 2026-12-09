@@ -263,6 +263,10 @@
         🎯 Resume vs Job Description
         </button>
 
+        <button onclick="downloadJobMatch()">
+        🎯 Download Job Match Report
+        </button>
+
     </div>
 
     <script>
@@ -950,6 +954,18 @@ async function matchJobDescription() {
 
     chatContainer.scrollTop =
         chatContainer.scrollHeight;
+}
+
+function downloadResumeReview() {
+
+    window.location.href =
+        "/download-resume-review";
+}
+
+function downloadJobMatch() {
+
+    window.location.href =
+        "/download-job-match";
 }
 
     </script>    
