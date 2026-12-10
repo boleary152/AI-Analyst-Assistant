@@ -1628,6 +1628,77 @@ Job Description:
     return {
         "analysis":
         latest_job_match_analysis
+    }
+
+# ------------------------
+# Resume Tailoring Generator
+# ------------------------
+
+@app.post("/resume-tailoring")
+def resume_tailoring(request: dict):
+
+    global uploaded_resume_text
+
+    if uploaded_resume_text == "":
+        return {
+            "analysis":
+            "No resume has been uploaded."
+        }
+
+    job_description = request.get(
+        "job_description",
+        ""
+    )
+
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {
+                "role": "system",
+                "content": """
+You are an expert recruiter,
+career coach, and ATS consultant.
+
+Create:
+
+1. Tailored Professional Summary
+
+2. Skills To Highlight
+
+3. Keywords To Add
+
+4. Most Relevant Experience
+
+5. Resume Sections To Improve
+
+6. Top 5 Changes To Make Before Applying
+
+Use plain text.
+
+No markdown.
+"""
+            },
+            {
+                "role": "user",
+                "content": f"""
+Resume:
+
+{uploaded_resume_text}
+
+Job Description:
+
+{job_description}
+"""
+            }
+        ]
+    )
+
+    return {
+        "analysis":
+        response
+        .choices[0]
+        .message
+        .content
     }   
 
 # ------------------------

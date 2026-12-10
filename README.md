@@ -134,6 +134,19 @@ Features:
 - Resume Recommendations
 - Bullet Rewrite Suggestions
 
+### Resume Tailoring Generator
+
+Generate personalized resume recommendations based on specific job descriptions.
+
+Features:
+
+- Tailored Professional Summary
+- Skills To Highlight
+- Keywords To Add
+- Relevant Experience Identification
+- Resume Improvement Recommendations
+- Pre-Application Readiness Guidance
+
 ## 🛠 Technology Stack
 
 ### Backend
@@ -258,6 +271,10 @@ The application can automatically:
 ### Job Match Report PDF
 
 ![Job Match Report PDF](screenshots/job-match-report-pdf.png)
+
+### Resume Tailoring Generator
+
+![Resume Tailoring Generator](screenshots/resume-tailoring-generator.png)
 
 ---
 

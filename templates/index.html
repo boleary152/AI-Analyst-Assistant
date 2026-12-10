@@ -267,6 +267,10 @@
         🎯 Download Job Match Report
         </button>
 
+        <button onclick="generateResumeTailoring()">
+        🚀 Resume Tailoring Generator
+        </button>
+
     </div>
 
     <script>
@@ -966,6 +970,55 @@ function downloadJobMatch() {
 
     window.location.href =
         "/download-job-match";
+}
+
+async function generateResumeTailoring() {
+
+    const jobDescription = prompt(
+        "Paste the job description:"
+    );
+
+    if (!jobDescription) {
+        return;
+    }
+
+    const response = await fetch(
+        "/resume-tailoring",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+            body: JSON.stringify({
+                job_description:
+                jobDescription
+            })
+        }
+    );
+
+    const data =
+        await response.json();
+
+    const chatContainer =
+        document.getElementById(
+            "chat-container"
+        );
+
+    chatContainer.innerHTML += `
+        <div class="ai-message">
+            <strong>
+                Resume Tailoring Generator
+            </strong>
+
+            <br><br>
+
+            ${data.analysis}
+        </div>
+    `;
+
+    chatContainer.scrollTop =
+        chatContainer.scrollHeight;
 }
 
     </script>    
