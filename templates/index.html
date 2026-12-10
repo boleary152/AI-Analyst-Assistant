@@ -271,6 +271,10 @@
         🚀 Resume Tailoring Generator
         </button>
 
+        <button onclick="downloadTailoringReport()">
+        🚀 Download Tailoring Report
+        </button>
+
     </div>
 
     <script>
@@ -1019,6 +1023,12 @@ async function generateResumeTailoring() {
 
     chatContainer.scrollTop =
         chatContainer.scrollHeight;
+}
+
+function downloadTailoringReport() {
+
+    window.location.href =
+        "/download-tailoring-report";
 }
 
     </script>    

@@ -1,3 +1,5 @@
+from urllib import response
+
 from fastapi import FastAPI, Request, UploadFile, File
 from docx import Document
 from pypdf import PdfReader
@@ -42,6 +44,7 @@ latest_uploaded_file = None
 latest_analysis = ""
 latest_resume_analysis = ""
 latest_job_match_analysis = ""
+latest_tailoring_analysis = ""
 
 uploaded_resume_text = ""
 
@@ -695,9 +698,9 @@ DO NOT invent table names.
         .content
     }
 
-# -------------------------------
+# ------------------------
 # Generate Power BI Build Guide
-# -------------------------------
+# ------------------------
 
 @app.post("/generate-build-guide")
 def generate_build_guide(request: dict):
@@ -1490,6 +1493,118 @@ def download_job_match():
     )
 
 # ------------------------
+# Download Tailoring Report
+# ------------------------
+
+@app.get("/download-tailoring-report")
+def download_tailoring_report():
+
+    global latest_tailoring_analysis
+
+    pdf_file = "tailoring_report.pdf"
+
+    c = canvas.Canvas(pdf_file)
+
+    c.setTitle(
+        "Resume Tailoring Report"
+    )
+
+    width, height = c._pagesize
+
+    y = height - 50
+
+    c.setFont(
+        "Helvetica-Bold",
+        16
+    )
+
+    c.drawString(
+        50,
+        y,
+        "Resume Tailoring Report"
+    )
+
+    y -= 40
+
+    c.setFont(
+        "Helvetica",
+        10
+    )
+
+    max_width = 90
+
+    for paragraph in (
+        latest_tailoring_analysis
+        .split("\n")
+    ):
+
+        words = paragraph.split()
+
+        current_line = ""
+
+        for word in words:
+
+            test_line = (
+                current_line + " " + word
+            ).strip()
+
+            if len(test_line) <= max_width:
+
+                current_line = test_line
+
+            else:
+
+                c.drawString(
+                    50,
+                    y,
+                    current_line
+                )
+
+                y -= 15
+
+                current_line = word
+
+                if y < 50:
+
+                    c.showPage()
+
+                    y = height - 50
+
+                    c.setFont(
+                        "Helvetica",
+                        10
+                    )
+
+        if current_line:
+
+            c.drawString(
+                50,
+                y,
+                current_line
+            )
+
+            y -= 20
+
+        if y < 50:
+
+            c.showPage()
+
+            y = height - 50
+
+            c.setFont(
+                "Helvetica",
+                10
+            )
+
+    c.save()
+
+    return FileResponse(
+        pdf_file,
+        filename="tailoring_report.pdf",
+        media_type="application/pdf"
+    )
+
+# ------------------------
 # Resume Bullet Rewriter
 # ------------------------
 
@@ -1557,9 +1672,9 @@ Resume Bullet:
         .content
     }
 
-# ----------------------------
+# ------------------------
 # Resume vs Job Description
-# ----------------------------
+# ------------------------
 
 @app.post("/match-job-description")
 def match_job_description(request: dict):
@@ -1693,12 +1808,18 @@ Job Description:
         ]
     )
 
-    return {
-        "analysis":
+    global latest_tailoring_analysis
+
+    latest_tailoring_analysis = (
         response
         .choices[0]
         .message
         .content
+    )
+
+    return {
+        "analysis":
+        latest_tailoring_analysis
     }   
 
 # ------------------------
