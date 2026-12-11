@@ -200,6 +200,8 @@ Upload Resume
 → Interview Readiness Assessment
 → Export PDF Resume Review
 → Resume vs Job Description Matching
+→ Resume Tailoring Generator
+→ Resume Tailoring PDF Export
 
 ---
 
@@ -276,6 +278,10 @@ The application can automatically:
 
 ![Resume Tailoring Generator](screenshots/resume-tailoring-generator.png)
 
+### Resume Tailoring PDF
+
+![Resume Tailoring PDF](screenshots/resume-tailoring-pdf.png)
+
 ---
 
 ## 🏆 Key Accomplishments
@@ -292,6 +298,8 @@ The application can automatically:
 - Developed AI-powered resume-to-job-description matching workflows
 - Implemented PDF export functionality for job matching reports
 - Created targeted resume improvement and bullet recommendation workflows
+- Built AI-powered resume tailoring workflows aligned to specific job descriptions
+- Implemented PDF export for tailored resume recommendations
 
 ## 👨‍💻 Author
 

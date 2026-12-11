@@ -56,7 +56,10 @@
         }
 
         .button-row {
-            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 10px;
         }
 
         button {
@@ -136,6 +139,18 @@
     border-left: 4px solid #19a37f;
 }
 
+.section-card {
+    background-color: #2a2d35;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.section-card h3 {
+    margin-top: 0;
+}
+
     </style>
 
 </head>
@@ -205,77 +220,93 @@
         placeholder="Ask me about Power BI, SQL, DAX, analytics, or interview preparation..."
     ></textarea>
 
-    <div class="button-row">
+  <div class="button-row">
 
-        <button onclick="sendMessage()">
-            Send
-        </button>
+    <button onclick="analyzeDataset()">
+        📊 Analyze Dataset
+    </button>
 
-        <button onclick="clearChat()">
-            Clear Chat
-        </button>
+    <button onclick="generateDashboard()">
+        📈 Dashboard Plan
+    </button>
 
-        <button onclick="analyzeDataset()">
-            📊 Analyze Dataset
-        </button>
+    <button onclick="generateMockup()">
+        🖼️ Dashboard Mockup
+    </button>
 
-        <button onclick="generateDashboard()">
-            📈 Dashboard Plan
-        </button>
+</div>
 
-        <button onclick="generateMockup()">
-            🖼️ Dashboard Mockup
-        </button>
+<div class="button-row">
 
-        <button onclick="generateDAX()">
-            📐 Generate DAX
-        </button>
+    <button onclick="generateDAX()">
+        📐 Generate DAX
+    </button>
 
-        <button onclick="generateSQL()">
-            🗄️ Generate SQL
-        </button>
+    <button onclick="generateSQL()">
+        🗄️ Generate SQL
+    </button>
 
-        <button onclick="downloadReport()">
-            📄 Download Report
-        </button>
+</div>
 
-        <button onclick="generateBuildGuide()">
-            📊 Power BI Build Guide
-        </button>
+<div class="button-row">
 
-        <button onclick="generateBIPackage()">
-            📋 Generate BI Package
-        </button>
+    <button onclick="generateBuildGuide()">
+        📊 Power BI Build Guide
+    </button>
 
-        <button onclick="analyzeResume()">
-            📄 Resume Analyzer
-        </button>
+    <button onclick="generateBIPackage()">
+        📋 Generate BI Package
+    </button>
 
-        <button onclick="downloadResumeReview()">
-            📄 Download Resume Review
-        </button>
+    <button onclick="downloadReport()">
+        📄 Download Report
+    </button>
 
-        <button onclick="rewriteResumeBullet()">
-            ✍️ Resume Bullet Rewriter
-        </button>
+</div>
 
-        <button onclick="matchJobDescription()">
+    <div class="section-card">
+
+    <h3>📄 Career Development</h3>
+
+    <button onclick="analyzeResume()">
+        📄 Resume Analyzer
+    </button>
+
+    <button onclick="rewriteResumeBullet()">
+        ✍️ Resume Bullet Rewriter
+    </button>
+
+    <button onclick="matchJobDescription()">
         🎯 Resume vs Job Description
-        </button>
+    </button>
 
-        <button onclick="downloadJobMatch()">
-        🎯 Download Job Match Report
-        </button>
-
-        <button onclick="generateResumeTailoring()">
+    <button onclick="generateResumeTailoring()">
         🚀 Resume Tailoring Generator
-        </button>
+    </button>
 
-        <button onclick="downloadTailoringReport()">
-        🚀 Download Tailoring Report
-        </button>
+    <hr>
 
     </div>
+
+    <div class="section-card">
+
+    <h3>📥 PDF Exports</h3>
+
+    <button onclick="downloadResumeReview()">
+        📄 Download Resume Review
+    </button>
+
+    <button onclick="downloadJobMatch()">
+        🎯 Download Job Match Report
+    </button>
+
+    <button onclick="downloadTailoringReport()">
+        🚀 Download Tailoring Report
+    </button>
+
+    <hr>
+
+</div>
 
     <script>
 
