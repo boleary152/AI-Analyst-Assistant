@@ -181,27 +181,32 @@ Features:
 
 ---
 
-## 📊 Business Intelligence Workflow
+## 🔄 Platform Workflows
+
+### 📊 Business Intelligence
 
 Upload Dataset
 → Analyze Dataset
-→ Generate Power BI Build Guide
-→ Generate Dashboard Plan
-→ Generate Dashboard Mockup
-→ Generate DAX Measures
-→ Generate SQL Queries
+→ Generate DAX / SQL
+→ Create Dashboard Assets
+→ Generate BI Package
 → Export PDF Report
 
-## 📊 Career Development Workflow
+### 📄 Resume Analysis
 
 Upload Resume
 → ATS Analysis
-→ Resume Match Analysis
+→ Resume Match Review
 → Interview Readiness Assessment
-→ Export PDF Resume Review
-→ Resume vs Job Description Matching
-→ Resume Tailoring Generator
-→ Resume Tailoring PDF Export
+→ Export PDF Review
+
+### 🎯 Job Application Optimization
+
+Upload Resume
+→ Match Job Description
+→ Tailor Resume
+→ Rewrite Resume Bullets
+→ Export Application Reports
 
 ---
 
