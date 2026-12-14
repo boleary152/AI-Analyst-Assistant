@@ -57,6 +57,8 @@ https://ai-analyst-assistant-4ub1.onrender.com
 - Resume Bullet Rewriter
 - Resume vs Job Description Matching
 - Job Match Report PDF Export
+- Interview Preparation Generator
+- Interview Preparation PDF Export
 
 ### Deployment
 
@@ -124,28 +126,45 @@ Rewrite resume bullets using AI to improve:
 
 ### Resume vs Job Description Matcher
 
-Compare uploaded resumes against job descriptions.
+Compare an uploaded resume against a target job description to identify alignment and improvement opportunities.
 
 Features:
 
 - Overall Match Score
-- Skill Matching
-- Keyword Gap Analysis
-- Resume Recommendations
-- Bullet Rewrite Suggestions
+- Strong Skill Matches
+- Missing Skills Analysis
+- Missing Keywords Analysis
+- Resume Improvement Recommendations
+- Resume Bullet Improvement Suggestions
+- Job Match Report PDF Export
 
 ### Resume Tailoring Generator
 
-Generate personalized resume recommendations based on specific job descriptions.
+Generate personalized resume recommendations based on a specific target job.
 
 Features:
 
 - Tailored Professional Summary
 - Skills To Highlight
 - Keywords To Add
-- Relevant Experience Identification
-- Resume Improvement Recommendations
-- Pre-Application Readiness Guidance
+- Most Relevant Experience Identification
+- Resume Section Improvement Recommendations
+- Top Changes To Make Before Applying
+- Resume Tailoring PDF Export
+
+### Interview Preparation Generator
+
+Generate customized interview preparation materials using an uploaded resume and target job description.
+
+Features:
+
+- Top 10 Likely Interview Questions
+- Suggested Answers
+- Behavioral Interview Questions
+- Technical Interview Questions
+- Questions To Ask Interviewers
+- Resume Highlights To Emphasize
+- Interview Preparation PDF Export
 
 ## 🛠 Technology Stack
 
@@ -206,6 +225,7 @@ Upload Resume
 → Match Job Description
 → Tailor Resume
 → Rewrite Resume Bullets
+→ Generate Interview Preparation Guide
 → Export Application Reports
 
 ---
@@ -286,6 +306,14 @@ The application can automatically:
 ### Resume Tailoring PDF
 
 ![Resume Tailoring PDF](screenshots/resume-tailoring-pdf.png)
+
+### Interview Preparation Generator
+
+![Interview Prep Generator](screenshots/interview-prep-generator.png)
+
+### Interview Preparation PDF
+
+![Interview Preparation PDF](screenshots/interview-prep-pdf.png)
 
 ---
 

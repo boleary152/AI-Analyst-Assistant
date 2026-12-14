@@ -45,6 +45,7 @@ latest_analysis = ""
 latest_resume_analysis = ""
 latest_job_match_analysis = ""
 latest_tailoring_analysis = ""
+latest_interview_prep = ""
 
 uploaded_resume_text = ""
 
@@ -1603,6 +1604,195 @@ def download_tailoring_report():
         filename="tailoring_report.pdf",
         media_type="application/pdf"
     )
+
+# ------------------------
+# Download Interview Prep
+# ------------------------
+
+@app.get("/download-interview-prep")
+def download_interview_prep():
+
+    global latest_interview_prep
+
+    pdf_file = "interview_prep_report.pdf"
+
+    c = canvas.Canvas(pdf_file)
+
+    c.setTitle(
+        "Interview Preparation Report"
+    )
+
+    width, height = c._pagesize
+
+    y = height - 50
+
+    c.setFont(
+        "Helvetica-Bold",
+        16
+    )
+
+    c.drawString(
+        50,
+        y,
+        "Interview Preparation Report"
+    )
+
+    y -= 40
+
+    c.setFont(
+        "Helvetica",
+        10
+    )
+
+    max_width = 90
+
+    for paragraph in (
+        latest_interview_prep
+        .split("\n")
+    ):
+
+        words = paragraph.split()
+
+        current_line = ""
+
+        for word in words:
+
+            test_line = (
+                current_line + " " + word
+            ).strip()
+
+            if len(test_line) <= max_width:
+
+                current_line = test_line
+
+            else:
+
+                c.drawString(
+                    50,
+                    y,
+                    current_line
+                )
+
+                y -= 15
+
+                current_line = word
+
+                if y < 50:
+
+                    c.showPage()
+
+                    y = height - 50
+
+                    c.setFont(
+                        "Helvetica",
+                        10
+                    )
+
+        if current_line:
+
+            c.drawString(
+                50,
+                y,
+                current_line
+            )
+
+            y -= 20
+
+        if y < 50:
+
+            c.showPage()
+
+            y = height - 50
+
+            c.setFont(
+                "Helvetica",
+                10
+            )
+
+    c.save()
+
+    return FileResponse(
+        pdf_file,
+        filename="interview_prep_report.pdf",
+        media_type="application/pdf"
+    )
+
+# ------------------------
+# Interview Prep Generator
+# ------------------------
+
+@app.post("/interview-prep")
+def interview_prep(request: dict):
+
+    global uploaded_resume_text
+
+    if uploaded_resume_text == "":
+        return {
+            "analysis":
+            "No resume has been uploaded."
+        }
+
+    job_description = request.get(
+        "job_description",
+        ""
+    )
+
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {
+                "role": "system",
+                "content": """
+You are an expert recruiter,
+hiring manager, and interview coach.
+
+Create:
+
+1. Top 10 Likely Interview Questions
+
+2. Suggested Answers
+
+3. Behavioral Questions
+
+4. Technical Questions
+
+5. Questions To Ask The Interviewer
+
+6. Resume Highlights To Emphasize
+
+Use plain text.
+
+No markdown.
+"""
+            },
+            {
+                "role": "user",
+                "content": f"""
+Resume:
+
+{uploaded_resume_text}
+
+Job Description:
+
+{job_description}
+"""
+            }
+        ]
+    )
+
+    global latest_interview_prep
+
+    latest_interview_prep = (
+        response
+        .choices[0]
+        .message
+        .content
+    )
+
+    return {
+        "analysis":
+        latest_interview_prep
+    }
 
 # ------------------------
 # Resume Bullet Rewriter

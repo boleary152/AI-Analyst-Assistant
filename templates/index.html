@@ -292,6 +292,10 @@
         🚀 Resume Tailoring Generator
     </button>
 
+    <button onclick="generateInterviewPrep()">
+        🎤 Interview Prep Generator
+    </button>
+
     <hr>
 
     </div>
@@ -310,6 +314,10 @@
 
     <button onclick="downloadTailoringReport()">
         🚀 Download Tailoring Report
+    </button>
+
+    <button onclick="downloadInterviewPrep()">
+        🎤 Download Interview Prep
     </button>
 
     <hr>
@@ -1015,6 +1023,12 @@ function downloadJobMatch() {
         "/download-job-match";
 }
 
+function downloadInterviewPrep() {
+
+    window.location.href =
+        "/download-interview-prep";
+}
+
 async function generateResumeTailoring() {
 
     const jobDescription = prompt(
@@ -1068,6 +1082,55 @@ function downloadTailoringReport() {
 
     window.location.href =
         "/download-tailoring-report";
+}
+
+async function generateInterviewPrep() {
+
+    const jobDescription = prompt(
+        "Paste the job description:"
+    );
+
+    if (!jobDescription) {
+        return;
+    }
+
+    const response = await fetch(
+        "/interview-prep",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+            body: JSON.stringify({
+                job_description:
+                jobDescription
+            })
+        }
+    );
+
+    const data =
+        await response.json();
+
+    const chatContainer =
+        document.getElementById(
+            "chat-container"
+        );
+
+    chatContainer.innerHTML += `
+        <div class="ai-message">
+            <strong>
+                Interview Preparation Generator
+            </strong>
+
+            <br><br>
+
+            ${data.analysis}
+        </div>
+    `;
+
+    chatContainer.scrollTop =
+        chatContainer.scrollHeight;
 }
 
     </script>    
